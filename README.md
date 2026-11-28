@@ -14,8 +14,9 @@ capture metadata (camera, lens, shutter, aperture, ISO, focal length) — the EX
 of the work's credibility, not decoration.
 
 It currently holds around 220 photographs across 13 cities in China, Japan, and South
-Korea, all shot on real gear (Canon EOS RP, Fujifilm X-T30 II, iPhone 16 Pro Max) and
-imported with their genuine EXIF data. There are no fabricated clients, testimonials, or
+Korea, all shot on real gear (currently a Canon EOS R6 Mark III, Fujifilm X-T30 II and
+iPhone 16 Pro Max; most of the archive predates the R6 Mark III and was shot on a Canon
+EOS RP) and imported with their genuine EXIF data. There are no fabricated clients, testimonials, or
 sales history — photography isn't yet a source of income for the owner, and the site is
 built to look like exactly what it is: a serious, honest personal archive, not a business
 that doesn't exist yet.

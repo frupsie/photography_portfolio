@@ -37,7 +37,7 @@ const gear = [
   {
     category: 'Body',
     items: [
-      { name: 'Canon EOS RP', note: 'Primary shooter' },
+      { name: 'Canon EOS R6 Mark III', note: 'Primary shooter' },
       { name: 'Fujifilm X-T30 II', note: 'Street & travel companion' },
       { name: 'iPhone 16 Pro Max', note: 'Always in pocket' },
     ],

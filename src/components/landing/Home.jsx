@@ -618,15 +618,13 @@ function Closer() {
     <section className="home-closer">
       {/* Names the owner's actual next trip — a real calendar fact he
           maintains by hand, not a claim about which city still lacks
-          photos on the site (Guangzhou already has 17 live here; this is
-          a planned return visit). Worth being explicit about that
-          distinction in code, since an earlier pass mistook this for the
-          same kind of stale-data risk cities.js itself is prone to and
-          made it evergreen — reverted at the owner's direction: he wants
-          visitors to know what to look out for next, which only a named
-          city actually tells them. */}
+          photos on the site. An earlier pass mistook this for the same
+          kind of stale-data risk cities.js itself is prone to and made it
+          evergreen — reverted at the owner's direction: he wants visitors
+          to know what to look out for next, which only a named city
+          actually tells them. Update the city here when the plan changes. */}
       <p className="home-closer__lead">
-        The archive grows after every trip. Guangzhou is next.
+        The archive grows after every trip. Changsha is next.
       </p>
       <Link className="home-cta home-cta--lg" to="/contact">Get in touch</Link>
     </section>

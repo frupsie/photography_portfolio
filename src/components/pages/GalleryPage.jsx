@@ -102,10 +102,12 @@ export default function GalleryPage() {
   const cityMeta   = cityParam ? cities.find(c => c.name === cityParam) : null;
   const selCity    = cityParam || null;
   const selCountry = cityMeta ? cityMeta.country : (searchParams.get('country') || null);
-  // Orthogonal to filtering, not a third filter level — any value other
-  // than 'latest' reads as the default. 'location' is never written to the
-  // URL for that state; its absence already means it.
-  const sortLatest = searchParams.get('sort') === 'latest';
+  // Orthogonal to filtering, not a third filter level. "Latest" is the
+  // default, so it's never written to the URL — its absence already means
+  // it, and any value other than 'location' (including old ?sort=latest
+  // links) reads as it. Only the non-default, Location, is spelled out.
+  const sortLocation = searchParams.get('sort') === 'location';
+  const sortLatest   = !sortLocation;
 
   // ── Navigation helpers ──────────────────────────────────────────────────────
   // Plain pushes (not `replace`) on purpose: each filter change is a real
@@ -115,23 +117,23 @@ export default function GalleryPage() {
   //
   // Each helper carries `sort` forward explicitly. setSearchParams replaces
   // the whole query string, not just the keys it's given — without this, the
-  // first filter click after choosing "Latest" would silently reset the sort
-  // back to "Location" along with it, even though the two are meant to be
+  // first filter click after choosing "Location" would silently reset the
+  // sort back to "Latest" along with it, even though the two are meant to be
   // independent choices.
+  const withSort = (params) => (sortLocation ? { ...params, sort: 'location' } : params);
 
-  const clearAll      = () => setSearchParams(sortLatest ? { sort: 'latest' } : {});
-  const selectCountry = (c) => setSearchParams(sortLatest ? { country: c, sort: 'latest' } : { country: c });
+  const clearAll      = () => setSearchParams(withSort({}));
+  const selectCountry = (c) => setSearchParams(withSort({ country: c }));
   const selectCity    = (name) => {
     const meta = cities.find(c => c.name === name);
-    const base = meta ? { country: meta.country, city: name } : { city: name };
-    setSearchParams(sortLatest ? { ...base, sort: 'latest' } : base);
+    setSearchParams(withSort(meta ? { country: meta.country, city: name } : { city: name }));
   };
   // Changing sort order reshuffles which photo sits at any given grid
   // position, so an open lightbox (?photo=<index>) is no longer pointing at
   // what it was — same reasoning as why a filter change closes it too.
   const selectSort = (latest) => {
     const next = new URLSearchParams(searchParams);
-    if (latest) next.set('sort', 'latest'); else next.delete('sort');
+    if (latest) next.delete('sort'); else next.set('sort', 'location');
     next.delete('photo');
     setSearchParams(next);
   };
@@ -359,19 +361,19 @@ export default function GalleryPage() {
           <div className="gallery-sort" role="group" aria-label="Sort photos by">
             <button
               type="button"
-              className={`gallery-sort__option${!sortLatest ? ' gallery-sort__option--active' : ''}`}
-              aria-current={!sortLatest ? 'true' : undefined}
-              onClick={() => selectSort(false)}
-            >
-              Location
-            </button>
-            <button
-              type="button"
               className={`gallery-sort__option${sortLatest ? ' gallery-sort__option--active' : ''}`}
               aria-current={sortLatest ? 'true' : undefined}
               onClick={() => selectSort(true)}
             >
               Latest
+            </button>
+            <button
+              type="button"
+              className={`gallery-sort__option${!sortLatest ? ' gallery-sort__option--active' : ''}`}
+              aria-current={!sortLatest ? 'true' : undefined}
+              onClick={() => selectSort(false)}
+            >
+              Location
             </button>
           </div>
         </div>

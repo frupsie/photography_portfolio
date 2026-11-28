@@ -80,7 +80,7 @@ reconsideration, including its concept.
 **Real:**
 
 - 129 photographs across 13 cities, all with genuine EXIF from the actual shoots.
-- A real, accurate gear list (Canon EOS RP, Fujifilm X-T30 II, iPhone 16 Pro Max, plus
+- A real, accurate gear list (Canon EOS R6 Mark III, Fujifilm X-T30 II, iPhone 16 Pro Max, plus
   lenses, filters, and software).
 - Genuine travel history 2023–2026 with real coordinates.
 
